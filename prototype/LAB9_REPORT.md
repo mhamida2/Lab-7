@@ -26,7 +26,7 @@ The existing Next.js 15, React, TypeScript and Prisma 6 application now supports
 - Opened the production app in a browser. The seeded group rendered two expenses totaling $70 and balances of +$36.66, -$13.33 and -$23.33.
 
 ## Environment and limits
-Implementation and executed checks used the local Codex workspace with Node 24.15.0. GitHub Codespaces creation, cloud tool verification and installing Codex inside the cloud editor remain outstanding handout steps. No cloud development session is claimed. Browser form submission and mobile viewport testing have not been executed. Database persistence was verified at the service level.
+Implementation and executed checks used the local Codex workspace with Node 24.15.0. A GitHub Codespace was created from this branch at https://super-guacamole-r7gvvp6w7qjjhxjj9.github.dev and was provisioning at the last check. Cloud tool verification and installing Codex inside the cloud editor remain outstanding handout steps. Implementation was performed locally. Browser form submission and mobile viewport testing have not been executed. Database persistence was verified at the service level.
 
 Prompt 2's scoped features are implemented. Authentication, payment processing and the broader Lab 6 approval workflow remain outside this prompt's implementation. The API is an unauthenticated teaching demo. The existing dependency install reported 6 audit findings (1 moderate, 5 high). Dependency upgrades were deferred to preserve the Lab 8 setup. Rapid duplicate requests can record separate expenses because this demo has no request idempotency key.
 
