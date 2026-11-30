@@ -12,3 +12,43 @@ model EnvironmentCheck {
   message   String
   createdAt DateTime @default(now())
 }
+
+model Group {
+  id String @id @default(cuid())
+  name String
+  createdAt DateTime @default(now())
+  members Member[]
+  expenses Expense[]
+}
+
+model Member {
+  id String @id @default(cuid())
+  name String
+  groupId String
+  group Group @relation(fields: [groupId], references: [id])
+  paid Expense[]
+  shares Share[]
+  @@unique([groupId, name])
+}
+
+model Expense {
+  id String @id @default(cuid())
+  description String
+  amountCents Int
+  createdAt DateTime @default(now())
+  groupId String
+  payerId String
+  group Group @relation(fields: [groupId], references: [id])
+  payer Member @relation(fields: [payerId], references: [id])
+  shares Share[]
+  @@index([groupId, createdAt])
+}
+
+model Share {
+  expenseId String
+  memberId String
+  amountCents Int
+  expense Expense @relation(fields: [expenseId], references: [id])
+  member Member @relation(fields: [memberId], references: [id])
+  @@id([expenseId, memberId])
+}

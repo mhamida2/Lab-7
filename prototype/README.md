@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SplitSmart · Lab 9
+Prompt 2 implementation by a single Codex agent in the existing Lab 8 Next.js app.
 
-## Getting Started
-
-First, run the development server:
+## Run
+Use Node.js 22 or newer. From the repository root run these commands.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd prototype
+npm ci
+npm run db:setup
+npm run db:seed
+npm run dev -- --hostname 0.0.0.0
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open port 3000. In a Codespace, open the forwarded port from the Ports panel. Setup creates a local .env only when missing and adds schema tables using Prisma db push. Existing database rows are retained. The seed can run repeatedly and uses stable IDs to avoid duplicates. SQLite data and environment files are excluded from Git.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
+Create and select groups, add members, record expenses with a payer and selected participants, inspect each expense's allocations, and view each member's net balance. Positive balances mean money to receive, negative balances mean money owed. Amounts use integer cents. Remainder cents are assigned by ascending member ID. Expenses and their shares are saved atomically through server-side Prisma queries.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The interface provides loading, validation, empty, and success states and adapts to narrow screens. The lab demo uses USD and explicitly identifies its lack of authentication.
 
-## Learn More
+## Verification
+Run `npm test`, `npm run lint`, and `npm run build` after database setup. The integration test creates uniquely identified test records and removes only those records.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [LAB9_REPORT.md](LAB9_REPORT.md) for results, file inventory and limitations.
